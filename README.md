@@ -2,68 +2,6 @@
 
 This project uses passenger information to predict the `Survived` column in the Titanic dataset. It includes exploratory data analysis, preprocessing, model comparison, evaluation, a saved model, and a small Streamlit prediction form.
 
-The notebook documents the analysis and model comparison step by step. The Streamlit app loads the saved pipeline and uses it to make predictions from passenger details.
-
-## Project structure
-
-```text
-titanic_ml_project/
-├── titanic.csv                       # Dataset used by the notebook and training script
-├── titanic_survival.ipynb             # Main EDA, training and evaluation notebook
-├── titanic_model.py                   # Shared preprocessing and model definitions
-├── train_model.py                     # Re-train and save the model from the CSV
-├── titanic_survival_model.joblib      # Saved model used by the form
-├── app.py                             # Streamlit prediction form
-├── requirements.txt                   # Python dependencies
-└── README.md
-```
-
-## 1. Set up the project
-
-Python 3.11 or newer is recommended. Open a terminal in this folder and run:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-- **Windows:** `.venv\\Scripts\\activate`
-- **macOS / Linux:** `source .venv/bin/activate`
-
-Install the packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-## 2. Run the notebook
-
-```bash
-jupyter notebook titanic_survival.ipynb
-```
-
-Run the cells from top to bottom. Keep `titanic.csv` and `titanic_model.py` in the same folder as the notebook. The notebook creates or updates `titanic_survival_model.joblib` near the end.
-
-## 3. Train from the terminal (optional)
-
-The same training and model-selection steps can be run without opening Jupyter:
-
-```bash
-python train_model.py
-```
-
-The script compares Logistic Regression and Random Forest on a stratified 80/20 hold-out split, selects the model with the higher F1-score (using recall as a tie-breaker), and then fits that selected pipeline on all labelled rows before saving it.
-
-## 4. Start the prediction form
-
-Make sure `titanic_survival_model.joblib` exists, then run:
-
-```bash
-streamlit run app.py
-```
-
-Streamlit will print a local address to open in your browser. Enter passenger details and select **Predict survival**.
 
 ## Feature choices
 
@@ -102,17 +40,3 @@ These are hold-out test results, not a guarantee of future performance. F1-score
 - The dataset is small and reflects the passengers represented in this particular file. Performance on other populations or differently collected data may be different.
 - Results are an educational baseline, not a production or safety-critical prediction system.
 
-## Suggested GitHub upload
-
-Create a new public or private repository on GitHub, then from this project folder run:
-
-```bash
-git init
-git add README.md requirements.txt titanic.csv titanic_survival.ipynb titanic_model.py train_model.py app.py titanic_survival_model.joblib
-git commit -m "Add Titanic survival prediction project"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
-
-Replace the repository URL with the one GitHub gives you. Do not upload your virtual environment folder (`.venv`).
